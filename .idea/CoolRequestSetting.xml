@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="CoolRequestSetting">
+    <option name="serializePaths">
+      <list>
+        <option value="C:\Users\MI\.config\.cool-request\request\serialize\cfbfc1dd710d43b091ef12e583b9cdbe" />
+        <option value="C:\Users\MI\.config\.cool-request\request\serialize\60f69bc0ddda4fa8b5e991aa1b669761" />
+        <option value="C:\Users\MI\.config\.cool-request\request\serialize\530df8e1455347d7bae09891e98a76b5" />
+        <option value="C:\Users\MI\.config\.cool-request\request\serialize\f09bdb1927484b4f9cd7b6526559aab3" />
+        <option value="C:\Users\MI\.config\.cool-request\request\serialize\1fd7a0ce555b4587933d10dc6c924ba4" />
+        <option value="C:\Users\MI\.config\.cool-request\request\serialize\b3699f6797884d47bf7c573985b2aa00" />
+        <option value="C:\Users\MI\.config\.cool-request\request\serialize\d6fdd1b3bc6148cdb0d21c2a249bc6c2" />
+        <option value="C:\Users\MI\.config\.cool-request\request\serialize\f92c571a14534880864c8cc5756140d0" />
+      </list>
+    </option>
     <option name="projectCachePath" value="project-49fedd5a-3965-400a-8ade-a686463db722" />
   </component>
 </project>
