@@ -15,7 +15,10 @@ import com.hmall.domain.vo.UserLoginVO;
  */
 public interface IUserService extends IService<User> {
 
+    void register(LoginFormDTO loginFormDTO);
+
     UserLoginVO login(LoginFormDTO loginFormDTO);
 
     void deductMoney(String pw, Integer totalFee);
+
 }
