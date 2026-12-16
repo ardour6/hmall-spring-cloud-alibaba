@@ -1,6 +1,8 @@
 package com.hmall.controller;
 
 import com.hmall.domain.dto.LoginFormDTO;
+import com.hmall.domain.validation.LoginGroup;
+import com.hmall.domain.validation.RegisterGroup;
 import com.hmall.domain.vo.UserLoginVO;
 import com.hmall.service.IUserService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -19,9 +21,16 @@ public class UserController {
 
     private final IUserService userService;
 
+    @Operation(summary = "用户注册接口")
+    @PostMapping("register")
+    public void register(@RequestBody @Validated(RegisterGroup.class) LoginFormDTO loginFormDTO) {
+        userService.register(loginFormDTO);
+    }
+
+
     @Operation(summary = "用户登录接口")
     @PostMapping("login")
-    public UserLoginVO login(@RequestBody @Validated LoginFormDTO loginFormDTO){
+    public UserLoginVO login(@RequestBody @Validated(LoginGroup.class) LoginFormDTO loginFormDTO) {
         return userService.login(loginFormDTO);
     }
 
@@ -31,7 +40,7 @@ public class UserController {
             @Parameter(name = "amount", description = "支付金额")
     })
     @PutMapping("/money/deduct")
-    public void deductMoney(@RequestParam("pw") String pw,@RequestParam("amount") Integer amount){
+    public void deductMoney(@RequestParam("pw") String pw, @RequestParam("amount") Integer amount) {
         userService.deductMoney(pw, amount);
     }
 }
