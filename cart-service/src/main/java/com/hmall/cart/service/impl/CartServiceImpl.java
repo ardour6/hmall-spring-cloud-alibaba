@@ -1,6 +1,7 @@
 package com.hmall.cart.service.impl;
 
 import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -8,6 +9,7 @@ import com.hmall.cart.domain.dto.CartFormDTO;
 import com.hmall.cart.domain.dto.ItemDTO;
 import com.hmall.cart.domain.po.Cart;
 import com.hmall.cart.domain.vo.CartVO;
+import com.hmall.cart.feign.ItemClient;
 import com.hmall.cart.mapper.CartMapper;
 import com.hmall.cart.service.ICartService;
 import com.hmall.common.exception.BadRequestException;
@@ -16,6 +18,8 @@ import com.hmall.common.utils.BeanUtils;
 import com.hmall.common.utils.CollUtils;
 import com.hmall.common.utils.UserContext;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cloud.client.ServiceInstance;
+import org.springframework.cloud.client.discovery.DiscoveryClient;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
@@ -41,8 +45,10 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class CartServiceImpl extends ServiceImpl<CartMapper, Cart> implements ICartService {
     private final RestTemplate restTemplate;
+    private final DiscoveryClient discoveryClient;
 
-//    private final IItemService itemService;
+    private final ItemClient itemClient;
+
 
     @Override
     public void addItem2Cart(CartFormDTO cartFormDTO) {
@@ -94,8 +100,13 @@ public class CartServiceImpl extends ServiceImpl<CartMapper, Cart> implements IC
         Set<Long> itemIds = vos.stream().map(CartVO::getItemId).collect(Collectors.toSet());
         // 2.查询商品
 
+       /* //服务发现 DiscoveryClient 通过服务名获取服务的实例列表
+        List<ServiceInstance> instances = discoveryClient.getInstances("item-service");
+        //负载均衡，0-服务个数里随机选一个
+        ServiceInstance instance = instances.get(RandomUtil.randomInt(instances.size()));
+
         ResponseEntity<List<ItemDTO>> reponse = restTemplate.exchange(
-                "http://localhost:8081/items?ids={ids}",
+                instance.getUri() + "/items?ids={ids}",
                 HttpMethod.GET,
                 null,
                 new ParameterizedTypeReference<List<ItemDTO>>() {},
@@ -109,6 +120,12 @@ public class CartServiceImpl extends ServiceImpl<CartMapper, Cart> implements IC
         }
         if (CollUtils.isEmpty(items)) {
             throw new BadRequestException("购物车中商品不存在！");
+        }*/
+
+        //Open Feigin 调用
+        List<ItemDTO> items = itemClient.queryItemByIds(itemIds);
+        if(CollUtils.isEmpty(items)){
+            throw new BadRequestException("购物车中商品不存在");
         }
         // 3.转为 id 到 item的map
         Map<Long, ItemDTO> itemMap = items.stream().collect(Collectors.toMap(ItemDTO::getId, Function.identity()));
