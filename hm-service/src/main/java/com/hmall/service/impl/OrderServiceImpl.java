@@ -80,6 +80,7 @@ public class OrderServiceImpl extends ServiceImpl<OrderMapper, Order> implements
         try {
             itemService.deductStock(detailDTOS);
         } catch (Exception e) {
+            log.error("<UNK>", e);
             throw new RuntimeException("库存不足！");
         }
         return order.getId();
